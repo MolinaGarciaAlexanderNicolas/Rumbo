@@ -1,0 +1,64 @@
+.contenedor-ventana-perfil{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.contenedor-perfil{
+  display: flex;
+  max-width: 70rem;
+  margin-top: 4rem;
+  height: fit-content;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+.contenendor-imagen-ventana-perfil{
+  height: 6rem;
+  width: 6rem;
+  margin-right: 2rem;
+  flex-shrink: 0;
+}
+
+.contendor-descripcion-perfil p{
+  font-size: 1.3rem;
+  text-align: justify;
+  width: 100%;
+  word-wrap: break-word; 
+}
+
+.contendor-descripcion-perfil{
+  width:100%;
+  height: auto;
+}
+
+.datos-perfil h1{
+  font-size: 1.5rem;
+}
+
+.datos-perfil p{
+  font-size: 0.8rem;
+}
+
+.datos-perfil{
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width:1450px) {
+  .contenendor-imagen-ventana-perfil{
+    display: none;
+  }
+  .contenedor-perfil{
+    padding: 40px;
+  }
+}
+
+.contenedor-navtab-perfil{
+  width: 100%;
+}
+
+.sub-ventana-perfil{
+  border: solid rgba(192, 192, 192, 0.447) 1px;
+  margin-top: 2rem;
+}

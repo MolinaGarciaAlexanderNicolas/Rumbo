@@ -1,0 +1,34 @@
+.contendor-opcion-menu{
+  width: 15rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  padding: 0.2rem;
+  border-radius: 10px;
+}
+
+.contendor-opcion-menu.activo{
+  background-color: #5A1236;
+  color: white;
+}
+
+.contendor-opcion-menu.activo p {
+  color: white;
+}
+
+.contendor-opcion-menu.activo:hover{
+  background-color: #91235A;
+}
+
+.contendor-icono-menu{
+  margin: 0 0.5rem 0 0.3rem;
+}
+
+.contendor-opcion-menu p{
+  margin: 0;
+}
+
+.contendor-opcion-menu:hover{
+  background-color: #b1b1b1;
+  cursor: pointer;
+}

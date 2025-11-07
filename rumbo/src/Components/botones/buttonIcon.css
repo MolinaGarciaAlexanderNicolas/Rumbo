@@ -1,0 +1,33 @@
+.common-button, .disabled-button{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 11px;
+  color: white;
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  left: 580px;
+  top: 100px;
+
+  /* Primary/600 */
+  background: #5A1236;
+  border-radius: 100px;
+  border: none;
+}
+
+.common-button:hover{
+  background-color: #91235A;
+}
+
+.common-button:active{
+  background-color: #270415;
+}
+
+.disabled-button{
+  background-color: #EE68A4;
+  cursor: not-allowed;
+  pointer-events: none;
+  user-select: none;
+}

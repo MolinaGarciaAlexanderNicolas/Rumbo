@@ -1,0 +1,28 @@
+.ventana-recursos-contenedor{
+  overflow-y: auto;
+  padding-left: 6rem;
+}
+
+.titulo-recursos{
+  font-size: 3rem;
+}
+
+@media (max-width: 600px) {
+  .ventana-recursos-contenedor{
+    padding: 0;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+  }
+  .contenedor-lista-cards-recursos{
+    display: flex;
+    justify-content: center;
+  }
+  .contendor-card-recurso{
+    width: 400rem;
+    background-color: blue;
+  }
+  .ventana-recursos-contenedor h1, .ventana-recursos-contenedor p{
+    text-align: center;
+  }
+}

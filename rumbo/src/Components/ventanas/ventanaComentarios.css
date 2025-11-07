@@ -1,0 +1,26 @@
+.contenedor-comentarios {
+  animation: slideDownFadeIn 0.4s ease forwards;
+  height: fit-content;
+  max-height: 35rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #999 transparent;
+  padding-right: 4px; 
+}
+
+.contenedor-comentarios::-webkit-scrollbar {
+  width: 6px;
+}
+
+.contenedor-comentarios::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.contenedor-comentarios::-webkit-scrollbar-thumb {
+  background-color: #999;
+  border-radius: 4px;
+}
+
+.contenedor-comentarios::-webkit-scrollbar-thumb:hover {
+  background-color: #666;
+}

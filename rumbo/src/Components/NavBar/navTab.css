@@ -1,0 +1,14 @@
+.contenendor-navTab{
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  overflow-x: auto;
+  width: 85%;
+
+}
+
+@media (max-width: 500px) {
+  .contenendor-navTab {
+    gap: 0.5rem;
+  }
+}

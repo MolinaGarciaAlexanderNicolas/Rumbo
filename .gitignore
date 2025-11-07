@@ -1,0 +1,54 @@
+# Node
+node_modules/
+**/node_modules/
+
+# Env files
+.env
+.env.*.local
+.env.local
+
+# Build / cache
+dist/
+build/
+.vite/
+.cache/
+.esbuild/
+*.tgz
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Test / coverage
+coverage/
+.nyc_output/
+jest.config.*.cache
+
+# Uploads / media / user-generated files (do not commit binary uploads)
+uploads/
+**/uploads/
+rumbobck/uploads/
+
+# Environment-specific or local files
+*.local
+*.secret
+
+# Optional: ignore built public assets
+rumbo/dist/
+rumbo/build/

@@ -1,8 +1,14 @@
 import './checkbox.css'
-function Checkbox(){
+function Checkbox({text, color, checked, accion}) {
   return (
-    <div className="contendor-checkbox">
-      <input type="checkbox" className="checkbox"/> hola
+    <div className="contenedor-checkbox">
+      <input 
+      type="checkbox" 
+      className="checkbox" 
+      style={{accentColor: color}}
+      checked={checked}
+      onChange={accion}
+      /> {text}
     </div>
   )
 }

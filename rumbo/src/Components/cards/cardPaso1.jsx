@@ -17,9 +17,9 @@ function RegistroPaso1({paso, setUsuario, datos}){
   }, [datos.tipoUsuario]);
   
   return(
-    <div className="contendor-paso1">
+    <div className="contenedor-paso1">
       <p>Ingresa el rol que mejor te represente</p>
-      <div className='contendor-roles'>
+      <div className='contenedor-roles'>
         <RadioBtn 
           name={'paso1'} 
           input={'🎓 Estudiante universitario'} 

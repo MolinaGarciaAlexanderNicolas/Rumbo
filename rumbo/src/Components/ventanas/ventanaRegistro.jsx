@@ -13,7 +13,7 @@ function VentanaRegistro({cambiarVista, cambiarVentana}){
     tipoUsuario: '',
     correo:'',
     usuario:'',
-    contraseña: ''
+    codigo: '',
   })
   
   
@@ -22,9 +22,9 @@ function VentanaRegistro({cambiarVista, cambiarVentana}){
       case 'paso1':
         return <RegistroPaso1 paso={setPaso} setUsuario={setDatos} datos={datos}/>
       case 'paso2':
-        return <RegistroPaso2 paso={setPaso} setDatos={setDatos} datos={datos}/>
+        return <RegistroPaso2 paso={setPaso} setDatos={setDatos} datos={datos} esRegistro={true}/>
       case 'paso3':
-        return <RegistroPaso3 paso={setPaso}/>
+        return <RegistroPaso3 paso={setPaso} datos={datos}/>
       case 'paso4':
         return <RegistroPaso4 terminarRegistro={cambiarVentana} setDatos={setDatos} datos={datos}/>
     }
@@ -33,8 +33,8 @@ function VentanaRegistro({cambiarVista, cambiarVentana}){
     cambiarVista('login')
   }
   return(
-    <div className='contendor-ventanaRegistro'>
-      <div className='contenedor-equis'><IconoEquis funcion={setVista}></IconoEquis></div>
+    <div className='contenedor-ventanaRegistro'>
+      <div className='contenedor-equis'><IconoEquis funcion={setVista} /></div>
       <div className='contenido'>
         <div className='titulo-registrate'><h1>Crea tu cuenta</h1></div>
         <div className='pasos'>

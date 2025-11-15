@@ -39,10 +39,10 @@
   .sider-rumbo{
     width: 5rem;
   }
-  .contendor-opcion-menu p, .sider-perfil-usuario p{
+  .contenedor-opcion-menu p, .sider-perfil-usuario p{
     display: none;
   }
-  .contendor-opcion-menu{
+  .contenedor-opcion-menu{
     max-width: 2.5rem;
   }
   .sider-perfil-usuario{
@@ -55,6 +55,11 @@
   }
 
   @media (max-width:600px){
+    .contenedor-opcion-menu.logout{
+      position: static !important;
+      top: auto;
+      left: auto;
+    }
     .sider-rumbo{
       flex-direction: row;
       display: flex;
@@ -66,12 +71,12 @@
     .sider-perfil-avatar{
       margin-top: 5px;
     }
-    .sider-rumbo, .contendor-menu-izquierda{
+    .sider-rumbo, .contenedor-menu-izquierda{
       position: absolute;
       border-top: solid 1px rgba(216, 216, 216, 0.329);
       bottom: 0%;
     }
-    .contendor-cuerpo-principal{
+    .contenedor-cuerpo-principal{
       padding-bottom: 4.5rem;
     }
   }

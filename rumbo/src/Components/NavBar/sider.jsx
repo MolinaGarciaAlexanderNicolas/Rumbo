@@ -4,12 +4,36 @@ import IconoHome from '../iconos/iconoHome';
 import IconoInformacion from '../iconos/iconoInformacion';
 import IconoEscuela from '../iconos/iconoEscuela';
 import AvatarPublicacion from '../avatar/avatarPublicacion';
+import IconoComparar from '../iconos/iconoComparar';
+import IconoLogout from '../iconos/iconoLogout';
+import { useObtencionUsuario } from '../../hooks/obtencionUsuario';
+
 
 function Sider({cambioVentana, ventana}){
+  const {perfil} = useObtencionUsuario();
+
+  const cerrarSesion = async () => {
+    try {
+      const response = await fetch(`${import.meta.env.VITE_APP_API_BASE_URL}/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      });
+      if (!response.ok) {
+        throw new Error('Error en la respuesta de la red');
+      }
+      const data = await response.json();
+      if (data.succes) {
+        window.location.reload();
+      }
+    } catch (error) {
+      console.error('Error al cerrar sesión:', error);
+    }
+  };
+
   return(
     <div className='sider-rumbo'>
       <div className='sider-perfil-usuario' onClick={()=>cambioVentana('perfil')}>
-        <div className='sider-perfil-avatar'><AvatarPublicacion /></div><p>Nombre de usuario</p>
+        <div className='sider-perfil-avatar'><AvatarPublicacion urlImagen={perfil.avatar_url}/></div><p>{perfil.full_name}</p>
       </div>
       <MenuOption 
       texto={'Inicio'} 
@@ -28,8 +52,21 @@ function Sider({cambioVentana, ventana}){
       <MenuOption 
       texto={'Oferta Educativa'} 
       icono={<IconoEscuela color={ventana=='informacion'?'white':''}/>} 
-      funcion={()=> window.location.href="https://www.ipn.mx/oferta-educativa/educacion-superior/"} 
+      funcion={()=> window.open("https://www.ipn.mx/oferta-educativa/educacion-superior/")} 
       activo={ventana=='informacion'?'activo':''}
+      />
+
+      <MenuOption 
+      texto={'Compara tus carreras'}
+      icono={<IconoComparar color={ventana=='comparar'?'white':''}/>}
+      funcion={()=> window.open("https://comparacarreras.imco.org.mx/?gad_campaignid=1463017670")}
+      />
+
+      <MenuOption 
+      texto={'Cerrar sesión'}
+      icono={<IconoLogout />}
+      logout={true}
+      funcion={cerrarSesion}
       />
     </div>
   )

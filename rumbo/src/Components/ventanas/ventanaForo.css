@@ -1,20 +1,14 @@
-.contendor-ventana-foro {
+.contenedor-ventana-foro {
   display: flex;
   flex-direction: row;
   overflow-y: auto;
   width: 100%;
 }
 
-.contendor-lista-foros{
+.contenedor-lista-foros{
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: center;
   flex-shrink: 0;
-}
-
-@media (max-width:1400px) {
-  .menu-sugerencias-principal{
-    display: none;
-  }
 }

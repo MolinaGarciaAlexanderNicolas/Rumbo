@@ -1,15 +1,12 @@
-.common-button, .disabled-button{
+.common-button-icon, .disabled-button-icon{
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 11px;
   color: white;
-  position: absolute;
-  width: 40px;
-  height: 40px;
-  left: 580px;
-  top: 100px;
+  width: 3rem;
+  height: 3rem;
 
   /* Primary/600 */
   background: #5A1236;
@@ -17,15 +14,15 @@
   border: none;
 }
 
-.common-button:hover{
+.common-button-icon:hover{
   background-color: #91235A;
 }
 
-.common-button:active{
+.common-button-icon:active{
   background-color: #270415;
 }
 
-.disabled-button{
+.disabled-button-icon{
   background-color: #EE68A4;
   cursor: not-allowed;
   pointer-events: none;

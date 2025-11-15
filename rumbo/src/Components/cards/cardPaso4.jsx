@@ -10,7 +10,7 @@ function RegistroPaso4({terminarRegistro, setDatos, datos}){
   const [confContraseña, setConfContraseña] = useState('');
   const [errorMessage, setErroMessage] = useState('')
 
-  const validacion = () =>{
+  const validacion = async () =>{
     if(!/^(?=(?:.*[a-zA-ZñÑ]){3,}).*$/.test(usuario)) return "El usuario debe de contener al menos 3 letras";
     if(!/^.{4,15}$/.test(usuario)) return "El usuario debe de ser de al menos 4 caracteres y no mayor a 15";
     if(!/^[a-zñA-ZÑ0-9_-]+$/.test(usuario)) return "El usuario solo puede contener los simbolos _ o -";
@@ -18,7 +18,20 @@ function RegistroPaso4({terminarRegistro, setDatos, datos}){
     if(!/^[a-zñA-ZÑ0-9_\-\*\+.,]+$/.test(contraseña)) return "La contraseña tiene caracteres no validos";
     if(!/^\S+$/.test(contraseña)) return "La contraseña contiene espacios";
     if(contraseña!==confContraseña) return "Las contraseñas no coinciden"
-    
+    try {
+      const usuarioExistente = await fetch(`${import.meta.env.VITE_APP_API_BASE_URL}/validarUsuarioExistente?usuario=${usuario}&correo=${datos.correo}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      const data = await usuarioExistente.json();
+      if(data[0].user_exists === 1){
+        return "El nombre de usuario ya existe";
+      }
+    } catch (error) {
+      console.error("Error al validar el usuario:", error);
+    }
     return ""
   }
 
@@ -37,13 +50,45 @@ function RegistroPaso4({terminarRegistro, setDatos, datos}){
     setError(false);
   }
 
-  const handleCrearCuenta = ()=>{
-    if(validacion() == ""){
-      setDatos(prev => ({...prev, usuario: usuario, contraseña: contraseña}))
-      terminarRegistro('principal')
+  const handleCrearCuenta = async ()=>{
+    const mensajeError = await validacion();
+    if(mensajeError === ""){
+      setDatos(prev => ({...prev, usuario:usuario}))
+      try {
+        await fetch(`${import.meta.env.VITE_APP_API_BASE_URL}/crearCuenta`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({tipoUsuario: datos.tipoUsuario, correo: datos.correo, usuario: usuario, password: contraseña}),
+        });
+
+        const respuesta = await fetch(`${import.meta.env.VITE_APP_API_BASE_URL}/signIn`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ identificador: usuario, rol: datos.tipoUsuario }),
+          credentials: 'include'
+        });
+        if(!respuesta.ok){
+          throw new Error('Error en la respuesta de la red');
+        }
+
+        const data = await respuesta.json();
+        if(data.success){
+          terminarRegistro('principal');
+          window.location.href = '/foro';
+        }else{
+          setError(true);
+          setErroMessage('Error al iniciar sesión después de crear la cuenta');
+        }
+      } catch (error) {
+        console.error("Error al crear la cuenta:", error);
+      }
     }else{
       setError(true);
-      setErroMessage(validacion());
+      setErroMessage(mensajeError);
     }
   }
 

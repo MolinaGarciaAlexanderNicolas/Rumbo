@@ -1,9 +1,9 @@
 import './menuOption.css'
 
-function MenuOption({icono,texto,funcion,activo}){
+function MenuOption({icono,texto,funcion,activo,logout}){
   return(
-    <div className={`contendor-opcion-menu ${activo}`} onClick={funcion}>
-      <div className='contendor-icono-menu'>{icono}</div><p>{texto}</p>
+    <div className={`contenedor-opcion-menu ${activo ? 'activo' : ''} ${logout ? 'logout' : ''}`} onClick={funcion}>
+      <div className='contenedor-icono-menu'>{icono}</div><p>{texto}</p>
     </div>
   )
 }

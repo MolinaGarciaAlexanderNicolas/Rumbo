@@ -1,41 +1,61 @@
 import ButtonGhost from "../botones/buttonGhost";
 import Button from "../botones/buttonPrimary";
 import InputBasic from "../forms/inputBasic";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+import { useEmailVerification } from "../../hooks/verificacionEmail";
 import './cardPaso2.css'
 
-function RegistroPaso2({paso, setDatos, datos}){
-  const [email, setEmail] = useState('');
-  const [error, setError] = useState(false);
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  
-  useEffect(()=>{
-    if(datos.correo){
-      setEmail(datos.correo)
+function RegistroPaso2({ paso, setDatos, datos, esRegistro }) {
+  const {
+    email,
+    setEmail,
+    error,
+    setError,
+    mensaje,
+    setMensaje,
+    loading,
+    setLoading,
+    codigo,
+    setCodigo,
+    validarEmail,
+    enviarCodigo,
+    handleEmailChange
+  } = useEmailVerification(datos.correo, esRegistro);
+
+  useEffect(() => {
+    if (datos.correo) {
+      setEmail(datos.correo);
     }
-  }, [datos.correo]);
+  }, [datos.correo, setEmail]);
 
-  const handleChange = (value) => {
-    setEmail(value);
-    if (error) setError(false);
-  };
+  const handleContinuar = async () => {
+    if (loading) return;
+    setLoading(true);
+    setMensaje('');
 
-  const validarEmail = () => {
-    if (!emailRegex.test(email.trim())) {
-      setError(true);
-      return false;
-    }
-    return true;
-  };
-
-  const handleContinuar = () => {
-    if (validarEmail()) {
-      setDatos(prev =>({...prev, correo:email}))
+    try {
+      const errorMsg = await validarEmail(email, true);
+      if (errorMsg) {
+        setError(true);
+        setMensaje(errorMsg);
+        setLoading(false);
+        return;
+      }
+      
+      setDatos(prev => ({ ...prev, correo: email }));
+      const codigoEnviado = await enviarCodigo(email);
+      setCodigo(codigoEnviado);
+      setDatos(prev => ({ ...prev, codigo: codigoEnviado }));
       paso('paso3');
+    } catch (error) {
+      console.error('Error al enviar el correo:', error);
+      setMensaje('Error al enviar el correo');
+    } finally {
+      setLoading(false);
     }
   };
 
-  return(
+  return (
     <div>
       <p>Ingresa tu correo electronico</p>
       <InputBasic
@@ -43,21 +63,32 @@ function RegistroPaso2({paso, setDatos, datos}){
         holder={'Correo electrónico'}
         required={true}
         value={email}
-        onChange={(e) => handleChange(e.target.value)}
+        onChange={(e) => handleEmailChange(e.target.value)}
         error={error}
-        errorMessage="Por favor, ingresa un correo válido."
+        errorMessage={mensaje}
+        disabled={loading}
       />
-      
       <div className="paso2-button-container">
         <div>
-          <ButtonGhost text={'Regresar'} enable={true} action={()=>paso('paso1')}/>
+          {
+            esRegistro ? 
+            <ButtonGhost 
+              text={'Regresar'} 
+              enable={!loading}
+              action={() => paso('paso1')}
+            /> : null
+          }
         </div>
         <div>
-          <Button text={'Continuar'} enable={!!email} action={handleContinuar}/>
+          <Button 
+            text={loading ? 'Validando...' : 'Continuar'} 
+            enable={!!email && !loading} 
+            action={handleContinuar}
+          />
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default RegistroPaso2;

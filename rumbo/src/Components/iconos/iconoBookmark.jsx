@@ -1,10 +1,24 @@
 import { useState } from "react";
 
-function IconBookmark(){
-  const [saved, setSave] = useState(false);
+function IconBookmark({postId, alreadySaved}){
+  const [saved, setSave] = useState(alreadySaved);
   
-  const guardarPublicacion = ()=>{
+  const guardarPublicacion = async ()=>{
     setSave(!saved)
+    try {
+      const response = await fetch(`${import.meta.env.VITE_APP_API_BASE_URL}/post_save`, {
+        method:'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ post_id: postId })
+      });
+
+      if(!response) throw new Error('Error en la respuesta de red en saves');
+      await response.json();
+    } catch (error) {
+      console.error('Error al guardar: ', error);
+      setSave(saved);
+    }
   }
   return(
     <svg 

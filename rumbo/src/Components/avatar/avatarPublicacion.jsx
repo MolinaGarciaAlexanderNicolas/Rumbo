@@ -1,10 +1,9 @@
 import './avatarPublicacion.css'
-import imagen from './img/stamhappy.png'
 
-function AvatarPublicacion(){
+function AvatarPublicacion({urlImagen, className}){
   return(
-    <div className='avatar'>
-      <img src={imagen} className='avatar-imagen' alt = ''></img>
+    <div className={`avatar ${className}`}>
+      <img src={urlImagen} className={`avatar-imagen`} alt = ''></img>
     </div>
   );
 }

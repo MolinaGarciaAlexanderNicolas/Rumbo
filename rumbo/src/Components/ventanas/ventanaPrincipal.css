@@ -1,6 +1,6 @@
-.contendor-header-principal {
-  height: 3.5rem;
-  width: 100%;
+.contenedor-header-principal {
+  width: calc(100vw - (100vw - 100%));
+  overflow: hidden;
   position: fixed;
   top: 0;
   left: 0;
@@ -8,13 +8,14 @@
   z-index: 1000;
 }
 
-.contendor-ventanaPrincipal {
+.contenedor-ventanaPrincipal {
   height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
-.contendor-cuerpo-principal {
+.contenedor-cuerpo-principal {
   display: flex;
   flex-direction: row;
   margin-top: 3.5rem;
@@ -23,7 +24,7 @@
   height: calc(100vh - 3.5rem);
 }
 
-.contendor-menu-izquierda {
+.contenedor-menu-izquierda {
   height: 100vh;
   width: 20rem;
   flex-shrink: 0;
@@ -32,13 +33,13 @@
 }
 
 @media (max-width: 900px) {
-  .contendor-menu-izquierda {
+  .contenedor-menu-izquierda {
     width: 5rem;
   }
 }
 
 @media (max-width: 600px) {
-  .contendor-menu-izquierda {
+  .contenedor-menu-izquierda {
     flex-shrink: 0;
     width: 100%;
     height: 4.5rem;
@@ -47,12 +48,13 @@
   .cambio-ventanas-principal {
     flex: 1;
     overflow-y: auto;
+    overflow-x: hidden;
     display: flex;
     justify-content: center;
     width: 100vw;
   }
 
-  .contendor-cuerpo-principal {
+  .contenedor-cuerpo-principal {
     flex-direction: column;
     height: auto;
   }

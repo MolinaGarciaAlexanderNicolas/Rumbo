@@ -93,9 +93,19 @@ h4, p{
   height: 3rem;
 }
 
+.tags-container{
+  display: flex;
+  gap: 0.5rem;
+  flex-direction: row;
+  width: 100%;
+  max-width: 100%;
+  height: fit-content;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 500px) {
   .card {
-    max-width: 90vw; /* 90% del viewport width para móvil */
-    height: auto;    /* altura automática */
+    max-width: 90vw;
+    height: auto;
   }
 }

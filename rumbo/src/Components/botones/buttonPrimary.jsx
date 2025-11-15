@@ -1,9 +1,8 @@
 import './buttonPrimary.css'
-const Button = ({text, action, enable}) =>{
+const Button = ({text, action, enable, className}) =>{
   return <button 
-   className = {`${enable ? 'common-button': 'disabled-button'}`}
-   onClick={enable? action: null}
-   disabled = {!enable}
+   className = {`${enable ? 'common-button': 'disabled-button'} ${className|| ''}`}
+   onClick={enable? action: undefined}
    >{text}
    </button>  
 }

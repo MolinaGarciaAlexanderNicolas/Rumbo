@@ -1,7 +1,7 @@
 import './radiobtn.css'
 function RadioBtn({name, value, input, accion, checked}){
   return(
-    <div className='contendor-radiobtn'>
+    <div className='contenedor-radiobtn'>
       <input 
       className="RadioBtn" 
       type="radio" 

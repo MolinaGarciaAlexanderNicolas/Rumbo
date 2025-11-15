@@ -14,6 +14,8 @@ import cloudinaryRoute from './src/routes/cloudinary.js';
 import cloudinary from 'cloudinary';
 import codigoRoutes from './src/routes/codigoRoutes.js';
 import signInRoutes from './src/routes/signInRoutes.js';
+import cambiarContrasena from './src/routes/routeCambioContraseña.js';
+import obtenerEtiquetas from './src/routes/etiquetasRoutes.js';
 
 dotenv.config();
 
@@ -69,6 +71,8 @@ app.use('/', cookiesRoutes);
 app.use('/', cloudinaryRoute);
 app.use('/', codigoRoutes);
 app.use('/', signInRoutes);
+app.use('/', cambiarContrasena);
+app.use('/', obtenerEtiquetas);
 
 
 app.use((err, req, res, next) => {

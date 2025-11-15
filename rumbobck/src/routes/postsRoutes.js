@@ -45,13 +45,9 @@ router.post('/post_save', tokenAuthenticator, async(req, res)=>{
 })
 
 router.post('/post_upload', tokenAuthenticator, async(req, res)=>{
-  const userId = req.body.author_id;
-  const postTitle = req.body.title;
-  const postContent = req.body.content;
-  const postImage = req.body.media_url;
-  console.log(userId, postTitle, postContent, postImage);
+  const {author_id, title, content, media_url, etiquetas} = req.body;
   try {
-    const resultado = await funcionSubirPost(userId, postTitle, postContent, postImage);
+    const resultado = await funcionSubirPost(author_id, title, content, media_url, etiquetas);
     res.json(resultado);
   } catch (error) {
     res.status(500).json({error: 'Error al subir el post'})
